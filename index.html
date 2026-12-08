@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f4eb">
+  <meta name="description" content="A cozy, private Secret Santa name draw for your group.">
+  <title>Secret Santa — The little gift exchange</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <div class="page-shell">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Secret Santa home"><span class="brand-mark" aria-hidden="true">✳</span> little traditions</a>
+      <span class="season-label"><span class="season-dot"></span> THE HOLIDAY EDITION</span>
+    </header>
+
+    <main class="main-content">
+      <div class="eyebrow"><span class="eyebrow-line"></span> A LITTLE GIFT EXCHANGE <span class="eyebrow-line"></span></div>
+      <h1>Secret Santa,<br><em>made simple.</em></h1>
+      <p class="intro">Gather your favorite people. We’ll take care of the little bit of magic.</p>
+
+      <section class="exchange-card" aria-labelledby="card-title">
+        <div class="step-header">
+          <div class="step-copy"><span class="step-kicker" id="step-kicker">THE GUEST LIST</span><h2 id="card-title">Who’s joining in?</h2></div>
+          <div class="step-count" aria-label="Step 1 of 2"><span class="step-number">01</span><span class="step-divider">/</span><span class="step-total">02</span></div>
+        </div>
+
+        <div id="setup-panel">
+          <label class="field-label" for="participants">PARTICIPANTS <span id="name-count" class="count-pill">0 names</span></label>
+          <textarea id="participants" rows="7" placeholder="One name per line&#10;&#10;Maya Chen&#10;Alex Rivera&#10;Jordan Lee" spellcheck="false" aria-describedby="field-hint error-message"></textarea>
+          <div class="field-footer"><span id="field-hint">At least 2 people · names stay on this device</span><button class="text-button" id="sample-button" type="button">Use a sample list <span aria-hidden="true">↗</span></button></div>
+          <p id="error-message" class="error-message" role="alert" hidden></p>
+          <button class="primary-button" id="draw-button" type="button"><span>Draw names</span><span class="button-icon" aria-hidden="true">✳</span></button>
+          <p class="privacy-note"><span aria-hidden="true">♧</span> Your draw is private and never saved.</p>
+        </div>
+
+        <div id="reveal-panel" hidden>
+          <div class="reveal-progress"><span id="reveal-progress-text">PERSON 1 OF 4</span><div class="progress-track"><span id="progress-fill"></span></div></div>
+          <div class="reveal-stage" id="reveal-stage" aria-live="polite">
+            <div class="gift-icon" aria-hidden="true">✳</div>
+            <p class="reveal-overline" id="reveal-overline">PASS THE DEVICE TO</p>
+            <h3 id="giver-name">Maya</h3>
+            <p class="reveal-instruction" id="reveal-instruction">Ready to find out who you’re gifting?</p>
+            <div class="recipient-wrap" id="recipient-wrap" hidden><span class="recipient-label">YOU’RE SECRET SANTA FOR</span><p id="recipient-name" class="recipient-name"></p></div>
+          </div>
+          <button class="primary-button" id="reveal-button" type="button"><span>Reveal my person</span><span class="button-icon" aria-hidden="true">✳</span></button>
+          <p class="privacy-note" id="reveal-note"><span aria-hidden="true">♧</span> Keep it a secret! Hide the screen before passing it on.</p>
+        </div>
+
+        <div id="complete-panel" hidden>
+          <div class="complete-stage"><div class="complete-icon" aria-hidden="true">✳</div><p class="reveal-overline">THE MAGIC IS IN MOTION</p><h3>Everyone has<br>a secret.</h3><p class="complete-copy">Your group is ready for a little extra holiday joy.</p></div>
+          <button class="secondary-button" id="restart-button" type="button">Start a new draw <span aria-hidden="true">↗</span></button>
+          <p class="privacy-note"><span aria-hidden="true">♧</span> This draw will disappear when you start again.</p>
+        </div>
+
+        <div class="card-decoration decoration-left" aria-hidden="true">✳</div><div class="card-decoration decoration-right" aria-hidden="true">✳</div>
+      </section>
+      <p class="bottom-note">MADE FOR THE PEOPLE WHO MAKE THE SEASON <span>·</span> <span aria-hidden="true">♥</span></p>
+    </main>
+    <div class="corner-snowflake snowflake-left" aria-hidden="true">✳</div><div class="corner-snowflake snowflake-right" aria-hidden="true">✳</div>
+  </div>
+</body>
+</html>
